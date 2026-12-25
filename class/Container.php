@@ -34,7 +34,9 @@ class Container {
 	/**
 	 * As this class is a singleton it should not be able to be unserialized
 	 */
-	protected function __wakeup() {}
+	public function __wakeup() {
+		throw new \Exception( "Cannot unserialize singleton" );
+	}
 
 	public static function getInstance() {
 		if ( ! ( self::$instance instanceof self ) ) {

@@ -95,7 +95,7 @@ class Sanitize
                 if (!is_string($data)) {
                     throw new SanitizationFailureException(self::create_error_string('a string', $context, $data, self::$field_key));
                 }
-                $data = filter_var($data, FILTER_SANITIZE_STRING, FILTER_FLAG_NO_ENCODE_QUOTES);
+                $data = wp_strip_all_tags($data);
             } elseif ('key' === $key_rules) {
                 $key_name = sanitize_key($data);
                 if ($key_name !== $data) {

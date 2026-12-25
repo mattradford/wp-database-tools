@@ -33,6 +33,8 @@ class License {
 	/**
 	 * @var ErrorLog
 	 */
+	public $download;
+
 	private $error_log;
 	/**
 	 * @var Helper

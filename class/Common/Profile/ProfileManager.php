@@ -46,6 +46,9 @@ class ProfileManager {
 	 */
 	private $form_data;
 
+	public $default_profile;
+	public $checkbox_options;
+
 	/**
 	 * ProfileManager constructor.
 	 *

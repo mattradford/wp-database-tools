@@ -68,6 +68,8 @@ class CompatibilityManager {
 	 */
 	public $migration_state;
 
+	public $util;
+
 	public function __construct(
 		Filesystem $filesystem,
 		Settings $settings,

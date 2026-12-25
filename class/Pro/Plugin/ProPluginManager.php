@@ -20,6 +20,10 @@ use DeliciousBrains\WPMDB\Pro\License;
 
 class ProPluginManager extends PluginManagerBase {
 
+	public $license;
+	public $api;
+	public $download;
+
 	public function __construct(
 		Settings $settings,
 		Assets $assets,
