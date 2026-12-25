@@ -40,7 +40,7 @@
 			if ( $license_response ) {
 				$license_response = json_decode( $license_response );
 
-				if ( '0' !== $license_response->addons_available ) {
+				if ( isset( $license_response->addons_available ) && '0' !== $license_response->addons_available ) {
 					$url    = wp_nonce_url( network_admin_url( 'update.php?action=install-plugin&plugin=wp-migrate-db-pro-multisite-tools' ), 'install-plugin_wp-migrate-db-pro-multisite-tools' );
 					$action = sprintf ( '[<a href="%s">%s</a>]', $url, __( 'Install', 'wp-migrate-db' ) );
 				} else {
