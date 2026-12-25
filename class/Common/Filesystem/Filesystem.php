@@ -729,7 +729,7 @@ class Filesystem {
 		// don't need to check for user permissions as our 'add_management_page' already takes care of this
 		$util->set_time_limit();
 
-		$raw_dump_name = filter_input( INPUT_GET, 'download', FILTER_SANITIZE_STRIPPED );
+		$raw_dump_name = isset( $_GET['download'] ) ? sanitize_text_field( wp_unslash( $_GET['download'] ) ) : '';
 		$dump_name     = $table_helper->format_dump_name( $raw_dump_name );
 
 		if ( isset( $_GET['gzip'] ) ) {

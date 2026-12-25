@@ -36,7 +36,7 @@ class BackupsManager {
 			return false;
 		}
 
-		$backup = filter_input( INPUT_GET, 'wpmdb-download-backup', FILTER_SANITIZE_STRING );
+		$backup = isset( $_GET['wpmdb-download-backup'] ) ? sanitize_text_field( wp_unslash( $_GET['wpmdb-download-backup'] ) ) : '';
 		if ( empty( $backup ) ) {
 			wp_die( __( 'Backup not found.', 'wp-migrate-db' ) );
 		}

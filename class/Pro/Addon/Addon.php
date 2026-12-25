@@ -39,6 +39,11 @@ class Addon {
 	 */
 	public $addons;
 
+	/**
+	 * @var mixed
+	 */
+	public $props;
+
 	public function __construct(
 		Api $api,
 		Download $download,

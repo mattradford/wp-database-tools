@@ -123,6 +123,8 @@ class Table {
 	 */
 	private $query_size;
 
+	public $form_data_arr;
+
 	/**
 	 * Table constructor.
 	 *

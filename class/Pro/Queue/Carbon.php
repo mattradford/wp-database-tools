@@ -850,7 +850,7 @@ class Carbon extends DateTime
      *
      * @param Carbon|null $testNow
      */
-    public static function setTestNow(Carbon $testNow = null)
+    public static function setTestNow(?Carbon $testNow = null)
     {
         static::$testNow = $testNow;
     }
@@ -982,7 +982,7 @@ class Carbon extends DateTime
             $format = preg_replace('#(?<!%)((?:%%)*)%e#', '\1%#d', $format);
         }
 
-        return strftime($format, strtotime($this));
+        return \function_exists( 'strftime' ) ? @strftime( $format, strtotime( $this ) ) : gmdate( $format, strtotime( $this ) );
     }
 
     /**
@@ -1306,7 +1306,7 @@ class Carbon extends DateTime
      *
      * @return static
      */
-    public function min(Carbon $dt = null)
+    public function min(?Carbon $dt = null)
     {
         $dt = $dt ?: static::now($this->tz);
 
@@ -1320,7 +1320,7 @@ class Carbon extends DateTime
      *
      * @return static
      */
-    public function max(Carbon $dt = null)
+    public function max(?Carbon $dt = null)
     {
         $dt = $dt ?: static::now($this->tz);
 
@@ -1952,7 +1952,7 @@ class Carbon extends DateTime
      *
      * @return int
      */
-    public function diffInYears(Carbon $dt = null, $abs = true)
+    public function diffInYears(?Carbon $dt = null, $abs = true)
     {
         $dt = $dt ?: static::now($this->tz);
 
@@ -1967,7 +1967,7 @@ class Carbon extends DateTime
      *
      * @return int
      */
-    public function diffInMonths(Carbon $dt = null, $abs = true)
+    public function diffInMonths(?Carbon $dt = null, $abs = true)
     {
         $dt = $dt ?: static::now($this->tz);
 
@@ -1982,7 +1982,7 @@ class Carbon extends DateTime
      *
      * @return int
      */
-    public function diffInWeeks(Carbon $dt = null, $abs = true)
+    public function diffInWeeks(?Carbon $dt = null, $abs = true)
     {
         return (int) ($this->diffInDays($dt, $abs) / static::DAYS_PER_WEEK);
     }
@@ -1995,7 +1995,7 @@ class Carbon extends DateTime
      *
      * @return int
      */
-    public function diffInDays(Carbon $dt = null, $abs = true)
+    public function diffInDays(?Carbon $dt = null, $abs = true)
     {
         $dt = $dt ?: static::now($this->tz);
 
@@ -2011,7 +2011,7 @@ class Carbon extends DateTime
      *
      * @return int
      */
-    public function diffInDaysFiltered(Closure $callback, Carbon $dt = null, $abs = true)
+    public function diffInDaysFiltered(Closure $callback, ?Carbon $dt = null, $abs = true)
     {
         return $this->diffFiltered(CarbonInterval::day(), $callback, $dt, $abs);
     }
@@ -2025,7 +2025,7 @@ class Carbon extends DateTime
      *
      * @return int
      */
-    public function diffInHoursFiltered(Closure $callback, Carbon $dt = null, $abs = true)
+    public function diffInHoursFiltered(Closure $callback, ?Carbon $dt = null, $abs = true)
     {
         return $this->diffFiltered(CarbonInterval::hour(), $callback, $dt, $abs);
     }
@@ -2040,7 +2040,7 @@ class Carbon extends DateTime
      *
      * @return int
      */
-    public function diffFiltered(CarbonInterval $ci, Closure $callback, Carbon $dt = null, $abs = true)
+    public function diffFiltered(CarbonInterval $ci, Closure $callback, ?Carbon $dt = null, $abs = true)
     {
         $start = $this;
         $end = $dt ?: static::now($this->tz);
@@ -2070,7 +2070,7 @@ class Carbon extends DateTime
      *
      * @return int
      */
-    public function diffInWeekdays(Carbon $dt = null, $abs = true)
+    public function diffInWeekdays(?Carbon $dt = null, $abs = true)
     {
         return $this->diffInDaysFiltered(function (Carbon $date) {
             return $date->isWeekday();
@@ -2085,7 +2085,7 @@ class Carbon extends DateTime
      *
      * @return int
      */
-    public function diffInWeekendDays(Carbon $dt = null, $abs = true)
+    public function diffInWeekendDays(?Carbon $dt = null, $abs = true)
     {
         return $this->diffInDaysFiltered(function (Carbon $date) {
             return $date->isWeekend();
@@ -2100,7 +2100,7 @@ class Carbon extends DateTime
      *
      * @return int
      */
-    public function diffInHours(Carbon $dt = null, $abs = true)
+    public function diffInHours(?Carbon $dt = null, $abs = true)
     {
         return (int) ($this->diffInSeconds($dt, $abs) / static::SECONDS_PER_MINUTE / static::MINUTES_PER_HOUR);
     }
@@ -2113,7 +2113,7 @@ class Carbon extends DateTime
      *
      * @return int
      */
-    public function diffInMinutes(Carbon $dt = null, $abs = true)
+    public function diffInMinutes(?Carbon $dt = null, $abs = true)
     {
         return (int) ($this->diffInSeconds($dt, $abs) / static::SECONDS_PER_MINUTE);
     }
@@ -2126,7 +2126,7 @@ class Carbon extends DateTime
      *
      * @return int
      */
-    public function diffInSeconds(Carbon $dt = null, $abs = true)
+    public function diffInSeconds(?Carbon $dt = null, $abs = true)
     {
         $dt = $dt ?: static::now($this->tz);
         $value = $dt->getTimestamp() - $this->getTimestamp();
@@ -2178,7 +2178,7 @@ class Carbon extends DateTime
      *
      * @return string
      */
-    public function diffForHumans(Carbon $other = null, $absolute = false)
+    public function diffForHumans(?Carbon $other = null, $absolute = false)
     {
         $isNow = $other === null;
 
@@ -2585,7 +2585,7 @@ class Carbon extends DateTime
      *
      * @return static
      */
-    public function average(Carbon $dt = null)
+    public function average(?Carbon $dt = null)
     {
         $dt = $dt ?: static::now($this->tz);
 
@@ -2599,7 +2599,7 @@ class Carbon extends DateTime
      *
      * @return bool
      */
-    public function isBirthday(Carbon $dt = null)
+    public function isBirthday(?Carbon $dt = null)
     {
         $dt = $dt ?: static::now($this->tz);
 
